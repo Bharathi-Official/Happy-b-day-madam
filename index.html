@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,103 +6,381 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#170d2b">
 <title>A Magical Birthday Surprise</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
-:root{--gold:#ffe3a0;--pink:#ffb8d4;--lav:#d9c4ff;--bg:#10091f}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#fff;font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% 0%,#543078 0%,#211333 43%,#10091f 100%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:73px 73px;opacity:.25;animation:twinkle 5s infinite alternate}
-@keyframes twinkle{to{opacity:.08}}
-main{width:min(720px,92%);margin:auto;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:34px 0;position:relative}
-.panel{display:none;width:100%;text-align:center;padding:clamp(24px,6vw,48px) clamp(18px,5vw,42px);border:1px solid #ffffff30;border-radius:28px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 25px 90px #0007;backdrop-filter:blur(12px);animation:rise .7s ease both}
-.panel.active{display:block}
-@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:700;text-transform:uppercase}
-h1,h2{font-family:'Playfair Display',serif;margin:14px 0;color:var(--gold);line-height:1.15}
-h1{font-size:clamp(34px,8vw,58px)}h2{font-size:clamp(28px,6vw,42px)}
-p{color:#f5eafa;line-height:1.75;font-size:clamp(15px,3.8vw,18px)}
-.hero-icon{font-size:76px;filter:drop-shadow(0 0 20px #ffd98c88);margin:12px}
-button{border:0;border-radius:999px;padding:15px 25px;margin:12px 5px 0;background:linear-gradient(100deg,#ffe4a3,#f6b8d3);color:#291333;font-weight:800;font-size:14px;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 24px #0004;transition:.2s}
-button:active{transform:scale(.96)}
-button.secondary{background:#ffffff18;color:white;border:1px solid #ffffff55}
-.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:28px 0}
-.star{font-size:clamp(30px,8vw,48px);padding:10px 0;cursor:pointer;filter:grayscale(1);opacity:.55;transition:.25s}
-.star.collected{filter:none;opacity:1;transform:scale(1.12);text-shadow:0 0 20px #ffe3a0}
-#message{min-height:55px;color:var(--gold);font-weight:600}
-.progress{height:7px;background:#ffffff22;border-radius:20px;overflow:hidden;margin:16px auto;max-width:360px}
-#bar{height:100%;width:0;background:linear-gradient(90deg,#ffb8d4,#ffe3a0);transition:.3s}
-.gift{font-size:105px;display:inline-block;animation:bob 2s infinite ease-in-out;filter:drop-shadow(0 0 25px #ffd77c88)}
-@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
-.princess-gif{display:block;width:min(360px,90%);height:260px;object-fit:contain;margin:10px auto;border-radius:18px;background:transparent}
-.gif-note{font-size:12px;color:#cbb8db}
-.final-line{font-family:'Playfair Display',serif;color:var(--pink);font-size:clamp(22px,5vw,32px);line-height:1.4}
-.footer{margin-top:25px;font-size:11px;color:#c8b6d8;opacity:.8}
-#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.piece{position:absolute;top:-20px;font-size:20px;animation:fall 3.5s linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
-@media(max-width:430px){.stars{gap:2px}.star{padding:12px 0}}
+
+:root {
+  --gold: #ffe3a0;
+  --pink: #ffb8d4;
+  --lav: #d9c4ff;
+  --bg: #10091f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  background: radial-gradient(ellipse at 50% 0%, #543078 0%, #211333 43%, #10091f 100%);
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(#fff 1px, transparent 1.5px);
+  background-size: 73px 73px;
+  opacity: .25;
+  animation: twinkle 5s infinite alternate;
+}
+
+@keyframes twinkle {
+  to { opacity: .08; }
+}
+
+main {
+  width: min(720px, 92%);
+  margin: auto;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 0;
+  position: relative;
+}
+
+.panel {
+  display: none;
+  width: 100%;
+  text-align: center;
+  padding: clamp(24px, 6vw, 48px) clamp(18px, 5vw, 42px);
+  border: 1px solid #ffffff30;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #ffffff16, #ffffff08);
+  box-shadow: 0 25px 90px #0007;
+  backdrop-filter: blur(12px);
+  animation: rise .7s ease both;
+}
+
+.panel.active { display: block; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  margin: 14px 0;
+  color: var(--gold);
+  line-height: 1.15;
+}
+
+h1 { font-size: clamp(34px, 8vw, 58px); }
+h2 { font-size: clamp(28px, 6vw, 42px); }
+
+p {
+  color: #f5eafa;
+  line-height: 1.75;
+  font-size: clamp(15px, 3.8vw, 18px);
+}
+
+.hero-icon {
+  font-size: 76px;
+  filter: drop-shadow(0 0 20px #ffd98c88);
+  margin: 12px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 25px;
+  margin: 12px 5px 0;
+  background: linear-gradient(100deg, #ffe4a3, #f6b8d3);
+  color: #291333;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px #0004;
+  transition: .2s;
+}
+
+button:active { transform: scale(.96); }
+
+button.secondary {
+  background: #ffffff18;
+  color: white;
+  border: 1px solid #ffffff55;
+}
+
+.stars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 28px 0;
+}
+
+.star {
+  font-size: clamp(30px, 8vw, 48px);
+  padding: 10px 0;
+  cursor: pointer;
+  filter: grayscale(1);
+  opacity: .55;
+  transition: .25s;
+}
+
+.star.collected {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.12);
+  text-shadow: 0 0 20px #ffe3a0;
+}
+
+#message {
+  min-height: 55px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.progress {
+  height: 7px;
+  background: #ffffff22;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 16px auto;
+  max-width: 360px;
+}
+
+#bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ffb8d4, #ffe3a0);
+  transition: .3s;
+}
+
+.gift {
+  font-size: 105px;
+  display: inline-block;
+  animation: bob 2s infinite ease-in-out;
+  filter: drop-shadow(0 0 25px #ffd77c88);
+}
+
+@keyframes bob {
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.princess-gif {
+  display: block;
+  width: min(360px, 90%);
+  height: 260px;
+  object-fit: contain;
+  margin: 10px auto;
+  border-radius: 18px;
+  background: transparent;
+}
+
+.gif-note {
+  font-size: 12px;
+  color: #cbb8db;
+}
+
+.final-line {
+  font-family: 'Playfair Display', serif;
+  color: var(--pink);
+  font-size: clamp(22px, 5vw, 32px);
+  line-height: 1.4;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 11px;
+  color: #c8b6d8;
+  opacity: .8;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.piece {
+  position: absolute;
+  top: -20px;
+  font-size: 20px;
+  animation: fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:430px) {
+  .stars { gap: 2px; }
+  .star { padding: 12px 0; }
+}
 </style>
 </head>
+
 <body>
+
 <div id="confetti"></div>
+
 <main>
+
+  <!-- WELCOME -->
   <section class="panel active" id="welcome">
+
     <div class="eyebrow">A little magic, made with love</div>
+
     <div class="hero-icon">🏰✨</div>
+
     <h1>Happiest Birthday,<br> Kutty Princess! ❤️</h1>
-    <p>Innaiku un special day! Unakkaga oru chinna magical surprise ready-ah irukku. Ready ah?</p>
-    <button onclick="show('quest')">START MAGIC ✨</button>
-    <div class="footer">A tiny fairytale made just for you</div>
+
+    <p>
+      Innaiku un special day!
+      Unakkaga oru chinna magical surprise
+      ready-ah irukku. Ready ah?
+    </p>
+
+    <button onclick="show('quest')">
+      START MAGIC ✨
+    </button>
+
+    <div class="footer">
+      A tiny fairytale made just for you
+    </div>
+
   </section>
 
+
+  <!-- STAR GAME -->
   <section class="panel" id="quest">
+
     <div class="eyebrow">Your little birthday mission</div>
+
     <h2>Collect 5 Magic Stars ⭐</h2>
-    <p>Indha 5 stars-ah touch pannu. Ovvoru star-layum oru cute message irukku!</p>
-    <div class="progress"><div id="bar"></div></div>
-    <div class="stars" id="stars">
-      <span class="star" onclick="collect(0)">⭐</span><span class="star" onclick="collect(1)">⭐</span>
-      <span class="star" onclick="collect(2)">⭐</span><span class="star" onclick="collect(3)">⭐</span>
+
+    <p>
+      Indha 5 stars-ah touch pannu.
+      Ovvoru star-layum oru cute message irukku!
+    </p>
+
+    <div class="progress">
+      <div id="bar"></div>
+    </div>
+
+    <div class="stars">
+      <span class="star" onclick="collect(0)">⭐</span>
+      <span class="star" onclick="collect(1)">⭐</span>
+      <span class="star" onclick="collect(2)">⭐</span>
+      <span class="star" onclick="collect(3)">⭐</span>
       <span class="star" onclick="collect(4)">⭐</span>
     </div>
-    <div id="message">Touch any star to begin 💫</div>
-    <button id="questNext" style="display:none" onclick="show('gift')">SEE YOUR SURPRISE 🎁</button>
+
+    <div id="message">
+      Touch any star to begin 💫
+    </div>
+
+    <button id="questNext"
+      style="display:none"
+      onclick="show('gift')">
+      SEE YOUR SURPRISE 🎁
+    </button>
+
   </section>
 
+
+  <!-- SECRET GIFT -->
   <section class="panel" id="gift">
+
     <div class="eyebrow">A secret from your Princess</div>
+
     <h2>Unakkaga Oru Special Gift! 💝</h2>
-    <p>Un Princess unakku oru azhagana gift anuppirukka. Open panni paaru!</p>
+
+    <p>
+      Un Princess unakku oru azhagana gift
+      anuppirukka. Open panni paaru!
+    </p>
+
     <div class="gift">🎁</div>
+
     <p>Ready ah, birthday princess?</p>
-    <button onclick="openGift()">OPEN MY GIFT ❤️</button>
+
+    <button onclick="openGift()">
+      OPEN MY GIFT ❤️
+    </button>
+
   </section>
 
+
+  <!-- VIDEO REVEAL -->
   <section class="panel" id="reveal">
+
     <div class="eyebrow">A royal surprise</div>
+
     <h2>Surprise, Kutty Princess! 👑</h2>
-    <video class="princess-gif" id="giftVideo" autoplay muted playsinline>
+
+    <video
+      class="princess-gif"
+      id="giftVideo"
+      autoplay
+      muted
+      playsinline
+      preload="auto">
+
       <source src="video1.mp4" type="video/mp4">
+
       Your browser cannot play this video.
+
     </video>
-    <p class="final-line">Un Princess unakku oru periya surprise vechurukka! ❤️</p>
-    <p>Un gift paathu enjoy pannu... next surprise-ku pogalaam! 🥹</p>
-    <p class="gif-note" id="redirectNote">Your surprise will open in 8 seconds...</p>\n    <button class="secondary" onclick="goToPrincess()">OPEN NOW ❤️</button>
+
+    <p class="final-line">
+      Un Princess unakku oru periya surprise vechurukka! ❤️
+    </p>
+
+    <p>
+      Un gift paathu enjoy pannu...
+      next surprise-ku pogalaam! 🥹
+    </p>
+
+    <p class="gif-note" id="redirectNote">
+      Your surprise will open in 8 seconds...
+    </p>
+
+    <button class="secondary" onclick="goToPrincess()">
+      OPEN NOW ❤️
+    </button>
+
   </section>
 
-  <section class="panel" id="final">
-    <div class="eyebrow">Your fairytale continues...</div>
-    <div class="hero-icon">💖🎂💖</div>
-    <h1>One Last Surprise!</h1>
-    <p>Un birthday celebration ippo dhaan start aagudhu! Unakku innoru special surprise waiting...</p>
-    <div class="final-line">Come on, let's celebrate! 🥳</div>
-    <button onclick="goToPrincess()">LET'S CELEBRATE 🎂</button>
-    <div class="footer">Made with lots of love ❤️</div>
-  </section>
 </main>
+
+
 <script>
-// CHANGE THIS: Paste your Princess's existing birthday website link between the quotes.
-const PRINCESS_WEBSITE_LINK = "PASTE_YOUR_PRINCESS_WEBSITE_LINK_HERE";
+
+// PRINCESS BIRTHDAY WEBSITE LINK
+const PRINCESS_WEBSITE_LINK =
+  "https://neerja03.github.io/Bday/";
+
 
 const messages = [
   "Nee eppovum ippadiye happy-ah iru! ❤️",
@@ -110,61 +389,160 @@ const messages = [
   "Unakku neraya love and happiness kidaikkanum! 💖",
   "Nee romba special. Never forget that! 👑"
 ];
+
 const collected = new Set();
-function show(id){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+
+
+// CHANGE SCREENS
+function show(id) {
+
+  document.querySelectorAll('.panel')
+    .forEach(p => p.classList.remove('active'));
+
   document.getElementById(id).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
 }
-function collect(i){
-  if(collected.has(i)) return;
+
+
+// COLLECT STARS
+function collect(i) {
+
+  if (collected.has(i)) return;
+
   collected.add(i);
-  document.querySelectorAll('.star')[i].classList.add('collected');
-  document.getElementById('message').textContent=messages[i];
-  document.getElementById('bar').style.width=(collected.size*20)+'%';
-  if(collected.size===5){
-    document.getElementById('message').textContent="Yayyy! Ella magic stars-um collect pannita! 🎉";
-    document.getElementById('questNext').style.display='inline-block';
+
+  document.querySelectorAll('.star')[i]
+    .classList.add('collected');
+
+  document.getElementById('message').textContent =
+    messages[i];
+
+  document.getElementById('bar').style.width =
+    (collected.size * 20) + '%';
+
+  if (collected.size === 5) {
+
+    document.getElementById('message').textContent =
+      "Yayyy! Ella magic stars-um collect pannita! 🎉";
+
+    document.getElementById('questNext').style.display =
+      'inline-block';
+
     celebrate();
+
   }
+
 }
+
+
+// AUTOMATIC REDIRECT
 let redirectTimer = null;
-function openGift(){
+let countdownTimer = null;
+
+function openGift() {
+
   celebrate();
+
   show('reveal');
+
   const video = document.getElementById('giftVideo');
   const note = document.getElementById('redirectNote');
-  if (redirectTimer) clearTimeout(redirectTimer);
+
+  // Stop previous timers
+  clearTimeout(redirectTimer);
+  clearInterval(countdownTimer);
+
+  // Restart video
+  video.pause();
   video.currentTime = 0;
-  const playPromise = video.play();
-  if (playPromise && playPromise.catch) playPromise.catch(()=>{});
+
+  video.play().catch(() => {
+    note.textContent =
+      "Video couldn't play. Tap OPEN NOW ❤️";
+  });
+
+  // Eight-second countdown
   let seconds = 8;
-  note.textContent = "Your surprise will open in " + seconds + " seconds...";
-  const countdown = setInterval(()=>{
+
+  note.textContent =
+    "Your surprise will open in 8 seconds...";
+
+  countdownTimer = setInterval(() => {
+
     seconds--;
-    if(seconds > 0) note.textContent = "Your surprise will open in " + seconds + " seconds...";
-    else clearInterval(countdown);
-  },1000);
-  redirectTimer = setTimeout(goToPrincess, 8000);
+
+    if (seconds > 0) {
+
+      note.textContent =
+        "Your surprise will open in " +
+        seconds + " seconds...";
+
+    } else {
+
+      clearInterval(countdownTimer);
+
+    }
+
+  }, 1000);
+
+  // Redirect after 8 seconds
+  redirectTimer = setTimeout(() => {
+
+    goToPrincess();
+
+  }, 8000);
+
 }
-function celebrate(){
-  const box=document.getElementById('confetti');
-  const symbols=['✨','💖','⭐','🌸','🎉'];
-  for(let i=0;i<34;i++){
-    const el=document.createElement('span');el.className='piece';
-    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    el.style.left=Math.random()*100+'%';
-    el.style.animationDelay=Math.random()*.9+'s';
-    box.appendChild(el);setTimeout(()=>el.remove(),4500);
+
+
+// CONFETTI ANIMATION
+function celebrate() {
+
+  const box = document.getElementById('confetti');
+
+  const symbols = [
+    '✨', '💖', '⭐', '🌸', '🎉'
+  ];
+
+  for (let i = 0; i < 34; i++) {
+
+    const el = document.createElement('span');
+
+    el.className = 'piece';
+
+    el.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    el.style.left = Math.random() * 100 + '%';
+
+    el.style.animationDelay =
+      Math.random() * .9 + 's';
+
+    box.appendChild(el);
+
+    setTimeout(() => el.remove(), 4500);
+
   }
+
 }
-function goToPrincess(){
-  if(PRINCESS_WEBSITE_LINK==="PASTE_YOUR_PRINCESS_WEBSITE_LINK_HERE"){
-    alert("First, paste your Princess's website link inside the code.");
-    return;
-  }
-  window.location.href="https://neerja03.github.io/Bday/';
+
+
+// OPEN PRINCESS WEBSITE
+function goToPrincess() {
+
+  clearTimeout(redirectTimer);
+  clearInterval(countdownTimer);
+
+  window.location.href = PRINCESS_WEBSITE_LINK;
+
 }
+
 </script>
+
 </body>
 </html>
